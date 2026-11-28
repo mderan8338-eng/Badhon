@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bandhon Punjalay</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#f6f3ec;--ink:#1d1b18;--mute:#7d766a;--gold:#b8975a;--tint:184,151,90;--glass:rgba(255,255,255,.55);--glass-line:rgba(255,255,255,.75);--wa:#25d366;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;background:var(--bg);transition:background 1.2s}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(50% 40% at 15% 10%,rgba(var(--tint),.35),transparent 70%),radial-gradient(45% 45% at 85% 30%,rgba(var(--tint),.22),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(255,255,255,.9),transparent 70%);transition:all 1.2s}
+button,input,textarea{font:inherit;color:inherit}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.muted{color:var(--mute);font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--glass-line);box-shadow:0 24px 50px -28px rgba(40,30,10,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+
+#intro{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity .8s,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden}
+.badge{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:600;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-line);box-shadow:0 0 0 12px rgba(var(--tint),.10),0 30px 60px -20px rgba(40,30,10,.3);animation:pop 1s cubic-bezier(.2,.8,.2,1) both}
+.intro-name{margin-top:22px;font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.18em;animation:up 1s .4s both}
+.intro-tag{margin-top:6px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);animation:up 1s .7s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.bg-type{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(60px,18vw,240px);letter-spacing:.04em;color:rgba(var(--tint),.09);white-space:nowrap;pointer-events:none;z-index:-1;user-select:none}
+
+#app{max-width:1180px;margin:0 auto;min-height:100vh;padding:0 18px 140px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.1em}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:2px}
+.chip{padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.section{font-size:32px;font-weight:600;margin:34px 0 16px}
+
+.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;font-weight:600;font-size:14px;text-decoration:none;display:inline-block;text-align:center;transition:transform .2s,box-shadow .2s;box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.btn:hover{transform:translateY(-2px)}
+.btn.full{width:100%}
+.btn.wa{background:var(--wa)}
+.btn.ghost{background:rgba(255,255,255,.5);color:var(--ink);border:1px solid var(--glass-line);box-shadow:none}
+.link{background:none;border:0;cursor:pointer;font-weight:600;font-size:13px;color:#128c4a;text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+.promo{border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-top:14px;animation:up .6s both}
+.promo b{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600}
+.promo span{font-size:12px;color:var(--mute)}
+.promo .x{margin-left:auto;background:none;border:0;cursor:pointer;font-size:18px;color:var(--mute);padding:4px 8px}
+
+.hero{border-radius:32px;padding:34px 26px;display:grid;gap:26px;margin-top:14px;animation:up .8s both}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,64px);line-height:1.02;font-weight:500;margin-top:10px}
+.hero h1 em{color:var(--gold)}
+.feat{text-align:center}
+.feat-t{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin-top:14px}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr 1fr;padding:54px;align-items:center}}
+
+.media{aspect-ratio:1;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 30% 20%,#fff,#f1e9da);position:relative;overflow:hidden;border-radius:20px}
+.media img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.feat .media{max-width:280px;margin:0 auto;border-radius:30px;font-size:120px;animation:float 6s ease-in-out infinite;box-shadow:0 40px 60px -30px rgba(var(--tint),.7)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{border-radius:24px;overflow:hidden;padding:10px;animation:up .6s both;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(40,30,10,.45)}
+.card .media{border-radius:16px}
+.info{padding:12px 6px 6px}
+.info h3{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.2}
+.info p{font-size:12px;color:var(--mute);margin:4px 0 10px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-weight:700;font-size:16px}
+.price::before{content:"$";color:var(--gold)}
+.search{border-radius:999px;padding:15px 22px;width:100%;border:1px solid var(--glass-line);background:rgba(255,255,255,.6);outline:none;font-size:15px}
+
+nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 28px));height:72px;border-radius:999px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;z-index:50;padding:0 8px}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mute);cursor:pointer;padding:8px 0;transition:color .25s,transform .25s}
+nav button:hover{transform:translateY(-2px)}
+nav button.on{color:var(--ink)}
+nav button.on svg{stroke:var(--gold)}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+nav .plus{width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,#2a2622,#0f0d0b);justify-self:center;margin-top:-34px;box-shadow:0 0 0 7px rgba(255,255,255,.45),0 14px 28px -8px rgba(29,27,24,.6)}
+nav .plus svg{stroke:#fff;width:24px;height:24px;stroke-width:2}
+
+.chat{border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:min(62vh,560px)}
+.chatHead{padding:16px 20px;border-bottom:1px solid var(--glass-line);font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600}
+.chatBody{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bub{align-self:flex-start;max-width:78%;background:rgba(255,255,255,.85);border:1px solid var(--glass-line);padding:10px 14px;border-radius:18px 18px 18px 4px;font-size:14px;line-height:1.45;animation:up .4s both;box-shadow:0 8px 18px -12px rgba(0,0,0,.25)}
+.bub small{display:block;font-size:10px;color:var(--gold);letter-spacing:.06em;margin-bottom:2px}
+.bub.me{align-self:flex-end;background:linear-gradient(145deg,#2a2622,#0f0d0b);color:#fff;border-radius:18px 18px 4px 18px}
+.bub.me small{color:var(--gold)}
+.chatIn{display:flex;gap:8px;padding:12px;border-top:1px solid var(--glass-line)}
+.chatIn input{border-radius:999px;border:1px solid var(--glass-line);padding:13px 18px;flex:1;outline:none;background:rgba(255,255,255,.7)}
+.send{background:var(--ink);color:#fff;border:0;border-radius:50%;width:48px;height:48px;cursor:pointer;flex:none}
+
+.panel-card{border-radius:30px;padding:34px 24px;text-align:center;margin:14px auto 0;max-width:520px}
+.panel-card h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin-top:8px}
+.wa-box{margin-top:22px;border-radius:22px;padding:20px;background:rgba(255,255,255,.5);border:1px solid var(--glass-line)}
+.wa-box p{font-size:13px;color:var(--mute);margin-bottom:14px}
+
+#sheet{position:fixed;inset:0;background:rgba(29,27,24,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:end center;opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+#sheet.open{opacity:1;pointer-events:auto}
+#sheet .panel{background:rgba(255,255,255,.92);backdrop-filter:blur(24px);width:min(520px,100%);border-radius:30px 30px 0 0;padding:26px;max-height:90vh;overflow:auto;transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1);border:1px solid var(--glass-line)}
+#sheet.open .panel{transform:none}
+@media(min-width:720px){#sheet{place-items:center}#sheet .panel{border-radius:30px}}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--mute)}
+.field input,.field textarea{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);outline:none;font-size:15px}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.field textarea{resize:vertical;min-height:90px}
+.drop{display:block;border:1px dashed var(--gold);border-radius:16px;padding:22px;text-align:center;color:var(--mute);font-size:13px;cursor:pointer;margin-bottom:14px;background:rgba(255,255,255,.5)}
+.sr{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="badge">BP</div>
+  <div class="intro-name">BANDHON PUNJALAY</div>
+  <div class="intro-tag">Owner by Bandhon</div>
+</div>
+
+<div class="bg-type" aria-hidden="true">BANDHON</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="logo">Bandhon Punjalay<small>Owner by Bandhon</small></div>
+    <span class="chip glass" id="liveChip">● Live</span>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav id="nav" class="glass" hidden></nav>
+
+<div id="sheet">
+  <div class="panel">
+    <div class="row" style="margin-bottom:16px"><h2 class="serif" style="font-size:28px;font-weight:600">New listing</h2><button class="link" style="color:var(--gold)" data-close>Close</button></div>
+    <form id="postForm">
+      <label class="drop">📷 Add a photo (optional)<input class="sr" type="file" name="photo" accept="image/*"></label>
+      <div class="field"><label>Title</label><input name="title" required maxlength="60" placeholder="e.g. Blush Rose Bouquet"></div>
+      <div class="field"><label>Description</label><textarea name="desc" required maxlength="300" placeholder="Describe the arrangement"></textarea></div>
+      <div class="field"><label>Price (USD)</label><input name="price" type="number" min="1" step="0.5" required placeholder="0.00"></div>
+      <button class="btn full" id="publishBtn">Publish live</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SB_URL = 'https://fsewmbbhuivfkwnbniav.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZzZXdtYmJodWl2Zmt3bmJuaWF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzIzODQsImV4cCI6MjExMTQ0ODM4NH0.FYRjKYEnewm1_LkxqP_Q_xuvpvBsGU4nBRTYLdVU-PQ';
+const WA_NUMBER = '8801757001601';
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi Bandhon Punjalay, I would like to know more about your flowers.')}`;
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEED = [
+  ['Red Rose Bouquet','A classic dozen long-stem roses, hand-tied with silk ribbon.',28,'🌹'],
+  ['Tulip Garden Mix','Spring tulips in soft blush and ivory tones.',18,'🌷'],
+  ['White Orchid','Elegant potted orchid in a ceramic planter.',34,'🌸'],
+  ['Calla Lily','Sculptural white callas for modern interiors.',22,'🪷'],
+  ['Sunflower Bunch','Bright golden sunflowers, five stems.',14,'🌻'],
+  ['Pink Peony','Lush seasonal peonies with eucalyptus.',40,'🌺'],
+  ['Lavender Bundle','Dried French lavender tied with linen.',12,'🪻'],
+  ['Marigold Arrangement','Warm marigolds for festive celebrations.',11,'🏵️'],
+  ['Daisy Meadow Posy','Cheerful white daisies in a hand-wrapped posy.',9,'🌼'],
+  ['Jasmine Vine','Fragrant jasmine blossoms in a glazed pot.',16,'💮']
+];
+
+let visitor = JSON.parse(localStorage.getItem('bs_visitor') || 'null') || {id: crypto.randomUUID(), name: ''};
+localStorage.setItem('bs_visitor', JSON.stringify(visitor));
+let items = [], allMsgs = [], promoOpen = true;
+let tab = 'home', draft = '', sq = '';
+
+const ICON = {
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
+};
+const svg = n => `<svg viewBox="0 0 24 24">${ICON[n]}</svg>`;
+const NAV = [['home','Home','home'],['search','Search','search'],['plus','New','plus'],['messages','Messages','chat'],['account','Contact','user']];
+const myMsgs = () => allMsgs.filter(m => m.thread_key === visitor.id);
+
+function card(it){
+  return `<article class="card glass">
+    <div class="media">${it.img ? `<img src="${it.img}" alt="">` : esc(it.emoji)}</div>
+    <div class="info"><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p>
+    <div class="row"><span class="price">${it.price}</span>
+    <a class="link" target="_blank" rel="noopener" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi, I want to order: ' + it.title)}">Order on WhatsApp</a></div></div></article>`;
+}
+const resultsHTML = () => {
+  const k = sq.trim().toLowerCase();
+  return items.filter(i => (i.title + ' ' + i.desc).toLowerCase().includes(k)).map(card).join('') || '<p class="muted">No matches found.</p>';
+};
+
+const VIEWS = {
+  home(){
+    const f = items[0];
+    return `${promoOpen ? `<div class="promo glass"><div><b>New arrivals this week</b><br><span>Fresh stock, ready to order on WhatsApp</span></div><button class="x" data-promo aria-label="Close">×</button></div>` : ''}
+    <section class="hero glass">
+      <div>
+        <p class="eyebrow">Owner by Bandhon</p>
+        <h1>Flowers, <em>curated</em> for every moment.</h1>
+        <p class="muted" style="font-size:15px;line-height:1.6;margin-top:12px">Fresh arrangements from Bandhon Punjalay. Browse, enquire, or order in one tap.</p>
+        <div class="row2"><button class="btn" data-go="search">Explore</button><a class="btn wa" href="${WA_LINK}" target="_blank" rel="noopener">WhatsApp us</a></div>
+      </div>
+      <div class="feat">
+        <div class="media">${f ? (f.img ? `<img src="${f.img}" alt="">` : esc(f.emoji)) : '💐'}</div>
+        ${f ? `<p class="feat-t">${esc(f.title)}</p><p class="muted">Featured · $${f.price}</p>` : ''}
+      </div>
+    </section>
+    <h2 class="section serif">Latest arrivals</h2>
+    <div class="grid">${items.map(card).join('') || '<p class="muted">No listings yet.</p>'}</div>`;
+  },
+  search(){
+    return `<h2 class="section serif">Search</h2>
+      <input class="search" id="sq" placeholder="Search roses, lilies, bouquets…" value="${esc(sq)}">
+      <div id="results" class="grid" style="margin-top:16px">${resultsHTML()}</div>`;
+  },
+  messages(){
+    const msgs = myMsgs();
+    return `<h2 class="section serif">Messages</h2>
+    <div class="chat glass">
+      <div class="chatHead">Chat with Bandhon Punjalay</div>
+      <div class="chatBody" id="chatBody">${msgs.map(m => `<div class="bub ${m.sender_email === visitor.id ? 'me' : ''}"><small>${esc(m.sender_name)}</small>${esc(m.body)}</div>`).join('') || '<p class="muted" style="margin:auto">Say hello 👋</p>'}</div>
+      <form id="chatForm" class="chatIn"><input id="chatIn" autocomplete="off" placeholder="Type a message" value="${esc(draft)}"><button class="send" aria-label="Send">➤</button></form>
+    </div>`;
+  },
+  account(){
+    return `<section class="panel-card glass">
+      <div class="logo" style="font-size:30px">Bandhon Punjalay</div>
+      <p class="eyebrow" style="margin-top:6px">Owner by Bandhon</p>
+      <h2>Contact us</h2>
+      <p class="muted">Visit our catalog, or reach us directly on WhatsApp.</p>
+      <div class="wa-box">
+        <p>Tap below to start a WhatsApp chat with the shop.</p>
+        <a class="btn wa full" href="${WA_LINK}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </section>`;
+  }
+};
+
+function tintFrom(src){
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 8;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0, 8, 8);
+    const d = x.getImageData(0, 0, 8, 8).data;
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4){ r += d[i]; g += d[i+1]; b += d[i+2]; n++; }
+    document.documentElement.style.setProperty('--tint', [r/n|0, g/n|0, b/n|0].join(','));
+  };
+  im.src = src;
+}
+
+function render(){
+  $('#app').hidden = false;
+  $('#nav').hidden = false;
+  $('#view').innerHTML = VIEWS[tab]();
+  $('#nav').innerHTML = NAV.map(([k,l,ic]) => `<button class="${k === 'plus' ? 'plus' : ''} ${tab === k ? 'on' : ''}" data-tab="${k}" aria-label="${l}">${svg(ic)}${k === 'plus' ? '' : `<span>${l}</span>`}</button>`).join('');
+  const cb = $('#chatBody'); if (cb) cb.scrollTop = cb.scrollHeight;
+}
+
+async function refresh(){
+  const [it, ms] = await Promise.all([
+    sb.from('items').select('*').order('created_at', {ascending: false}),
+    sb.from('messages').select('*').order('created_at')
+  ]);
+  if (it.error || ms.error) console.error(it.error || ms.error);
+  items = (it.data || []).map(r => ({id:r.id, title:r.title, desc:r.description, price:r.price, emoji:r.emoji, img:r.img}));
+  allMsgs = ms.data || [];
+  if (items[0] && items[0].img) tintFrom(items[0].img);
+  render();
+}
+
+async function sendMsg(text){
+  text = text.trim(); if (!text) return;
+  if (!visitor.name){
+    const n = prompt('Please enter your name (shown with your messages):');
+    if (!n || !n.trim()) return;
+    visitor.name = n.trim().slice(0, 40);
+    localStorage.setItem('bs_visitor', JSON.stringify(visitor));
+  }
+  draft = '';
+  const {error} = await sb.from('messages').insert({thread_key: visitor.id, sender_email: visitor.id, sender_name: visitor.name, body: text});
+  if (error) return alert('Message failed: ' + error.message);
+  setTimeout(async () => {
+    await sb.from('messages').insert({thread_key: visitor.id, sender_email: 'shop', sender_name: 'Bandhon Punjalay', body: 'Thank you! For a faster reply, please also message us on WhatsApp.'});
+  }, 1200);
+  refresh();
+}
+
+function toDataURL(file){
+  return new Promise((res, rej) => {
+    if (!file || !file.size) return res(null);
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const s = Math.min(1, 800 / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = im.width * s; c.height = im.height * s;
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', .8));
+      };
+      im.onerror = rej; im.src = r.result;
+    };
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+
+async function publish(form){
+  const btn = $('#publishBtn');
+  const f = new FormData(form);
+  const title = f.get('title').trim(), desc = f.get('desc').trim(), price = Number(f.get('price'));
+  if (!title || !desc || !(price > 0)) return alert('Please add a title, description and a valid price.');
+  btn.disabled = true; btn.textContent = 'Publishing…';
+  let img = null; try { img = await toDataURL(f.get('photo')); } catch {}
+  const {error} = await sb.from('items').insert({id: crypto.randomUUID(), title, description: desc, price, emoji: '💐', img, by_email: visitor.id});
+  btn.disabled = false; btn.textContent = 'Publish live';
+  if (error) return alert('Publish failed: ' + error.message);
+  $('#sheet').classList.remove('open');
+  tab = 'home'; refresh();
+}
+
+async function seedIfEmpty(){
+  const {count} = await sb.from('items').select('*', {count:'exact', head:true});
+  if (!count) await sb.from('items').insert(SEED.map(([title, description, price, emoji], i) => ({id:'seed-'+i, title, description, price, emoji, img:null, by_email:'shop'})));
+}
+
+document.addEventListener('click', e => {
+  const q = s => e.target.closest(s);
+  if (q('#intro')) return $('#intro').classList.add('hide');
+  if (q('[data-promo]')){ promoOpen = false; return render(); }
+  if (q('[data-tab]')){
+    const k = q('[data-tab]').dataset.tab;
+    if (k === 'plus'){ $('#postForm').reset(); return $('#sheet').classList.add('open'); }
+    tab = k; return render();
+  }
+  if (q('[data-go]')){ tab = q('[data-go]').dataset.go; return render(); }
+  if (q('[data-close]') || e.target.id === 'sheet') return $('#sheet').classList.remove('open');
+});
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'postForm') return publish(e.target);
+  if (e.target.id === 'chatForm') return sendMsg(draft);
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'sq'){ sq = e.target.value; $('#results').innerHTML = resultsHTML(); }
+  if (e.target.id === 'chatIn') draft = e.target.value;
+});
+
+sb.channel('bandhon-live')
+  .on('postgres_changes', {event:'*', schema:'public', table:'messages'}, () => refresh())
+  .on('postgres_changes', {event:'*', schema:'public', table:'items'}, () => refresh())
+  .subscribe(status => { $('#liveChip').textContent = status === 'SUBSCRIBED' ? '● Live' : '○ Connecting'; });
+
+(async () => {
+  await seedIfEmpty();
+  await refresh();
+})();
+setTimeout(() => $('#intro').classList.add('hide'), 2200);
+</script>
+</body>
+</html>
